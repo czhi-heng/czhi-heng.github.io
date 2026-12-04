@@ -18,10 +18,10 @@ export function SectionNav() {
               <a
                 href={`#${s.id}`}
                 aria-current={current ? "location" : undefined}
-                className={`block border-l-2 py-1.5 pl-4 text-sm transition-colors ${
+                className={`block border-l-2 py-1.5 text-sm transition-all duration-200 ${
                   current
-                    ? "border-accent font-semibold text-foreground"
-                    : "border-border text-muted hover:border-muted hover:text-foreground"
+                    ? "border-accent pl-5 font-semibold text-foreground"
+                    : "border-border pl-4 text-muted hover:border-muted hover:pl-5 hover:text-foreground"
                 }`}
               >
                 {s.label}
@@ -50,7 +50,7 @@ export function MobileNav() {
               <a
                 href={`#${s.id}`}
                 aria-current={current ? "location" : undefined}
-                className={`block border-b-2 py-3 ${
+                className={`block border-b-2 py-3 transition-colors ${
                   current ? "border-accent font-semibold text-foreground" : "border-transparent text-muted"
                 }`}
               >

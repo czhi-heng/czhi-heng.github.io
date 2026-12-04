@@ -21,7 +21,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
             type="button"
             aria-pressed={filter === c}
             onClick={() => setFilter(c)}
-            className="chip aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-fg"
+            className="chip transition-colors aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-fg"
           >
             {c}
           </button>
@@ -33,8 +33,8 @@ export function ProjectList({ projects }: { projects: Project[] }) {
 
       <ul className="mt-8 space-y-10">
         {shown.map((p) => (
-          <li key={p.slug}>
-            <article aria-labelledby={`${p.slug}-title`} className="rounded-xl border border-border bg-surface p-6">
+          <li key={`${filter}-${p.slug}`} className="motion-safe:animate-[fade-up_300ms_ease-out]">
+            <article aria-labelledby={`${p.slug}-title`} className="card rounded-xl border border-border bg-surface p-5 sm:p-6">
               <h3 id={`${p.slug}-title`} className="text-xl font-semibold">
                 {p.title}
               </h3>

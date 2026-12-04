@@ -4,9 +4,9 @@ import { SectionNav } from "./SectionNav";
 /** Left column on wide screens (sticky), top block on small screens. */
 export function Sidebar() {
   return (
-    <header className="pt-16 pb-10 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between lg:py-20">
+    <header className="pt-16 pb-10 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between lg:overflow-y-auto lg:py-20">
       <div>
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{profile.name}</h1>
+        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-4xl xl:text-5xl">{profile.name}</h1>
         <p className="mt-3 text-lg font-medium sm:text-xl">{profile.role}</p>
         <p className="mt-4 max-w-sm text-muted">
           Building {profile.building}.

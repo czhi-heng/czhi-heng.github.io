@@ -43,9 +43,21 @@ body {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -70,6 +82,7 @@ body {
     top: 1rem;
   }
   .btn {
+    transition: filter 150ms, border-color 150ms, transform 100ms;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -85,6 +98,10 @@ body {
   .btn-primary:hover {
     filter: brightness(1.1);
   }
+  .btn:active,
+  .chip:active {
+    transform: scale(0.97);
+  }
   .btn-secondary {
     color: var(--fg);
     border-color: var(--border);
@@ -97,8 +114,21 @@ body {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+  .link {
+    transition: text-decoration-color 150ms;
+  }
   .link:hover {
     text-decoration-thickness: 2px;
+  }
+  .card {
+    transition: border-color 200ms, box-shadow 200ms, transform 200ms;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .card:hover {
+      border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+      box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.18);
+      transform: translateY(-2px);
+    }
   }
   .label {
     font-size: 0.75rem;
