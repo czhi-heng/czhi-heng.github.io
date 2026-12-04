@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+/* ---------- Theme tokens ----------
+   Every colour and the heading font come from these variables, so changing the
+   visual direction means changing this block only. Text colours meet WCAG AA
+   (4.5:1) against --bg and --surface in each theme. */
+
+:root,
+[data-theme="minimal"] {
+  --bg: #ffffff;
+  --surface: #fafafa;
+  --fg: #18181b;
+  --muted: #52525b;
+  --border: #e4e4e7;
+  --accent: #1d4ed8;
+  --accent-fg: #ffffff;
+  --heading: var(--font-geist-sans);
+  --body: var(--font-geist-sans);
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme="minimal"] {
+    --bg: #0b0b0c;
+    --surface: #141416;
+    --fg: #f4f4f5;
+    --muted: #a1a1aa;
+    --border: #27272a;
+    --accent: #93c5fd;
+    --accent-fg: #0b0b0c;
+  }
+}
+
+[data-theme="terminal"] {
+  --bg: #0b1220;
+  --surface: #0f1a2e;
+  --fg: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #1e293b;
+  --accent: #5eead4;
+  --accent-fg: #0b1220;
+  --heading: var(--font-geist-mono);
+  --body: var(--font-geist-sans);
+}
+
+[data-theme="editorial"] {
+  --bg: #faf7f2;
+  --surface: #f3eee6;
+  --fg: #1c1917;
+  --muted: #57534e;
+  --border: #e2dbd0;
+  --accent: #166534;
+  --accent-fg: #ffffff;
+  --heading: var(--font-newsreader);
+  --body: var(--font-geist-sans);
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme="editorial"] {
+    --bg: #171513;
+    --surface: #201d1a;
+    --fg: #f5f0e8;
+    --muted: #a8a29e;
+    --border: #34302b;
+    --accent: #86efac;
+    --accent-fg: #171513;
+  }
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-foreground: var(--fg);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --font-sans: var(--body);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--heading);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body), system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Shared pieces ---------- */
+@layer components {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 50;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.25rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    border: 1px solid var(--accent);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+  .btn-primary:hover {
+    filter: brightness(1.1);
+  }
+  .btn-secondary {
+    color: var(--fg);
+    border-color: var(--border);
+  }
+  .btn-secondary:hover {
+    border-color: var(--accent);
+  }
+  .link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+  .label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .chip {
+    min-height: 36px;
+    padding: 0 0.875rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+  .chip:hover {
+    border-color: var(--accent);
+  }
+  .tag {
+    padding: 0.125rem 0.625rem;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-family: var(--font-geist-mono);
+    font-size: 0.8125rem;
+  }
+  .placeholder {
+    background: #fde047;
+    color: #1c1917;
+    padding: 0 0.25rem;
+    border-radius: 3px;
+    font-family: var(--font-geist-mono);
+    font-size: 0.875em;
+  }
+}
