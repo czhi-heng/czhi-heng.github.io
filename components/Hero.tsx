@@ -3,7 +3,7 @@ import { profile } from "@/data/profile";
 export function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="py-20 sm:py-28">
-      <h1 id="hero-title" className="font-heading text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
+      <h1 id="hero-title" className="font-heading text-3xl font-semibold leading-tight [overflow-wrap:anywhere] tracking-tight sm:text-5xl">
         {profile.name}, <span className="text-muted">{profile.role.toLowerCase()} building {profile.building}.</span>
       </h1>
       <p className="mt-6 text-lg text-muted">
