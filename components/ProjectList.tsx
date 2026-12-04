@@ -35,7 +35,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
         {shown.map((p) => (
           <li key={p.slug}>
             <article aria-labelledby={`${p.slug}-title`} className="rounded-xl border border-border bg-surface p-6">
-              <h3 id={`${p.slug}-title`} className="font-heading text-xl font-semibold">
+              <h3 id={`${p.slug}-title`} className="text-xl font-semibold">
                 {p.title}
               </h3>
               {p.image && (

@@ -14,7 +14,7 @@ export function Skills() {
         ))}
       </dl>
 
-      <h3 className="mt-12 font-heading text-lg font-semibold">Certifications</h3>
+      <h3 className="mt-12 text-lg font-semibold">Certifications</h3>
       <ul className="mt-4 grid gap-4 sm:grid-cols-2">
         {certifications.map((c) => (
           <li key={c.name} className="rounded-xl border border-border bg-surface p-5">
